@@ -44,6 +44,8 @@ python sensibilidade.py --rapido        # estudo reduzido, para conferir que o c
 python sensibilidade.py                 # estudo completo, 1.000 execuções (~5 min)
 python sensibilidade.py --relatorio     # refaz tabelas e figuras a partir do CSV
 python -m pytest tests/ -v              # 196 testes
+python teste_ruido_informado.py 0.16,0.25,0.49,0.64,1,2.25,4   # nível de ruído informado errado aos dois métodos (k * C_D)
+python teste_buland_omre.py             # inversão bayesiana linearizada (Buland e Omre) no T01
 ```
 
 As figuras vão para `figuras/`, cada uma em PNG e em PDF vetorial (os PDFs

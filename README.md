@@ -51,6 +51,8 @@ python sensibilidade.py --rapido        # reduced study, to check the code runs 
 python sensibilidade.py                 # full study, 1,000 runs (~5 min)
 python sensibilidade.py --relatorio     # rebuild tables and figures from the CSV
 python -m pytest tests/ -v              # 196 tests
+python teste_ruido_informado.py 0.16,0.25,0.49,0.64,1,2.25,4   # wrong noise level given to both methods (k * C_D)
+python teste_buland_omre.py             # linearized Bayesian inversion (Buland and Omre) on T01
 ```
 
 Figures go to `figuras/`, each as PNG and as vector PDF (the PDFs are not
