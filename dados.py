@@ -64,12 +64,17 @@ def _localiza_serempy():
     )
 
 
-SEREMPY_ROOT = _localiza_serempy()
-if DATA_DIR is None:
+# PERD rework: the functions of SeReMpy now come from serempy_lite.py, so the
+# library is optional. The search above is kept for users who have it.
+try:
+    SEREMPY_ROOT = _localiza_serempy()
+except RuntimeError:
+    SEREMPY_ROOT = None
+if DATA_DIR is None and SEREMPY_ROOT is not None:
     DATA_DIR = os.path.join(SEREMPY_ROOT, 'Data')
 
 # Mesma ideia do Examples/context.py da SeReMpy: torna 'SeReMpy' importavel
-if SEREMPY_ROOT not in sys.path:
+if SEREMPY_ROOT is not None and SEREMPY_ROOT not in sys.path:
     sys.path.insert(0, SEREMPY_ROOT)
 
 

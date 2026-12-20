@@ -6,7 +6,7 @@ import pytest
 
 import dados
 import forward
-from SeReMpy.Inversion import DifferentialMatrix, RickerWavelet
+from serempy_lite import DifferentialMatrix, RickerWavelet
 
 
 @pytest.fixture(scope='module')

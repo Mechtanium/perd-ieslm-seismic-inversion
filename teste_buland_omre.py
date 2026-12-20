@@ -4,7 +4,7 @@ import numpy as np
 import bateria as B
 import forward_elastico as fe
 import prior
-from SeReMpy.Inversion import SeismicInversion, RickerWavelet
+from serempy_lite import SeismicInversion, RickerWavelet
 
 T = B.POR_CODIGO['T01']
 NS = int(sys.argv[1]) if len(sys.argv) > 1 else 20

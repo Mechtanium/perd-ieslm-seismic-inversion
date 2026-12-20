@@ -1,4 +1,6 @@
-numpy>=1.24
-scipy>=1.10
-matplotlib>=3.7
-pytest>=7.0
+# The workflow's own Python dependencies. The build installs perd-worker
+# itself, so it is not listed here. SeReMpy is replaced by serempy_lite.py.
+numpy==2.4.1
+scipy==1.18.1
+# matplotlib draws the figures of the original scripts and their tests.
+matplotlib==3.11.2

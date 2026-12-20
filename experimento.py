@@ -29,7 +29,7 @@ import dados
 import forward
 import ieslm
 import prior
-from SeReMpy.Inversion import EnsembleSmootherMDA
+from serempy_lite import EnsembleSmootherMDA
 
 PASTA_FIGURAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figuras')
 

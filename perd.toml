@@ -1,0 +1,16 @@
+# PERD's build and Store settings for this workflow.
+# Guide: https://perd.app/docs/workflows/publishing/#compute-class-perdtoml
+
+[compute]
+# small is 2 vCPU and 8 GiB. Measured on two cores, the main operation compare
+# takes about 1.3 s with 500 members and 1.5 s with 2,000 members, a battery of
+# 20 seeds takes about 10 s, and the worker peaks near 200 MB. NumPy and SciPy
+# on a CPU suffice, so no larger class or GPU is needed.
+class = "small"
+
+[workflow]
+summary = "Estimates P-wave velocity, S-wave velocity and density from three-angle seismic traces with the iES-LM and ES-MDA ensemble smoothers, scored against the prior mean and a Buland and Omre inversion on synthetic data."
+tags = ["seismic", "inversion", "avo", "ensemble-smoother", "es-mda", "ies-lm", "geophysics", "uncertainty"]
+category = "Geophysics"
+license = "MIT"
+homepage = "https://github.com/Mechtanium/perd-ieslm-seismic-inversion"

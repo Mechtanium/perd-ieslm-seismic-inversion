@@ -7,6 +7,13 @@ library and redistributes two of its data files (see `data/`). SeReMpy is not
 modified by this project and is not vendored here; it must be obtained
 separately (see the README).
 
+The PERD rework adds `serempy_lite.py`, a re-implementation of the SeReMpy
+functions that this project calls (RickerWavelet, DifferentialMatrix,
+WaveletMatrix, AkiRichardsCoefficientsMatrix, SeismicModel,
+EnsembleSmootherMDA and SeismicInversion), with the same names and
+conventions. It follows the SeReMpy code under the notice below, and it is
+checked against the SeReMpy traces in `data/data5seis.dat`.
+
     MIT License
 
     Copyright (c) 2020 Dario Grana

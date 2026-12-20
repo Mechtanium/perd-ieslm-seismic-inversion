@@ -22,7 +22,7 @@ Convencao do vetor de dados:      d = [Near; Mid; Far], de tamanho 3*(nm-1).
 import numpy as np
 
 import dados  # noqa: F401  (efeito colateral: poe a SeReMpy no sys.path)
-from SeReMpy.Inversion import RickerWavelet, SeismicModel
+from serempy_lite import RickerWavelet, SeismicModel
 
 ANGULOS = np.linspace(15, 45, 3)
 NOMES_ANGULOS = ('Near', 'Mid', 'Far')

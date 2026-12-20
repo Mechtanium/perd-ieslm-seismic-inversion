@@ -9,7 +9,7 @@ import dados
 
 def test_serempy_importavel():
     """O ajuste de sys.path em dados.py torna a SeReMpy utilizavel."""
-    from SeReMpy.Inversion import RickerWavelet, DifferentialMatrix, WaveletMatrix
+    from serempy_lite import RickerWavelet, DifferentialMatrix, WaveletMatrix
 
     assert callable(RickerWavelet)
     assert callable(DifferentialMatrix)

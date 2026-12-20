@@ -27,7 +27,7 @@ Maurya, Singh e Singh (2020) (inversao acustica).
 import numpy as np
 
 import dados  # noqa: F401  (efeito colateral: poe a SeReMpy no sys.path)
-from SeReMpy.Inversion import DifferentialMatrix, RickerWavelet, WaveletMatrix
+from serempy_lite import DifferentialMatrix, RickerWavelet, WaveletMatrix
 
 
 def operador_acustico(nm, wavelet):

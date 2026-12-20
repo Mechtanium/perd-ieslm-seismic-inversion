@@ -34,7 +34,7 @@ import metricas as mt
 from ieslm import fator_lm as mt_fator
 import prior
 import referencia as ref
-from SeReMpy.Inversion import EnsembleSmootherMDA
+from serempy_lite import EnsembleSmootherMDA
 
 PASTA_FIGURAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figuras')
 
