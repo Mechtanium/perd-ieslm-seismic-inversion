@@ -15,7 +15,7 @@ Two benchmarks stand beside them, the **prior mean** (the estimate before any se
 | --- | --- | --- |
 | `compare` | output stream | Runs both methods and both benchmarks on one synthetic scenario and streams the scores, the profiles and the misfit per iteration |
 | `battery` | output stream | Repeats `compare` over paired seeds and streams the mean, the lowest and the highest scores |
-| `invert` | unary | Estimates the three profiles from uploaded angle traces and a prior model, given as CSV text, and returns CSV text |
+| `invert` | unary | Estimates the three profiles from angle traces and a prior model of your own, and returns CSV text |
 | `forward` | unary | Computes synthetic angle traces from elastic logs |
 | `example` | unary | Returns the bundled prior model, traces or well log as CSV text |
 
@@ -77,7 +77,11 @@ The iterative core also reproduces the synthetic linear example of Section 5.1 o
 
 ## Your own data
 
-The operation `invert` reads two CSV tables. The prior table has the columns time (s), vp (km/s), vs (km/s) and rho (g/cm³) on a regular time grid. The seismic table has a time column and one column per incidence angle, headed by the angle in degrees, on the midpoints of that grid, so it has one row fewer. The prior spread is a fraction of the mean of each property, with the correlation between the properties of the SeReMpy well. The wavelet is a 64-sample Ricker wavelet at a chosen frequency, so traces of field data need a wavelet of that kind and a known noise variance.
+The operation `invert` reads two tables. The prior table has the columns time (s), vp (km/s), vs (km/s) and rho (g/cm³) on a regular time grid. The seismic table has a time column and one column per incidence angle, headed by the angle in degrees, on the midpoints of that grid, so it has one row fewer. The prior spread is a fraction of the mean of each property, with the correlation between the properties of the SeReMpy well. The wavelet is a 64-sample Ricker wavelet at a chosen frequency, so traces of field data need a wavelet of that kind and a known noise variance.
+
+## A file of your own
+
+On the tab for your data, press **Prior model** and **Angle traces**. The buttons offer the JSON files of PERD's file manager, and the operation reads the chosen ones itself. The files are lists of records with the names of the columns above, such as `[{"time": 1.8, "vp": 2.9, "vs": 1.5, "rho": 2.3}, ...]` and `[{"time": 1.801, "15": 0.012, "30": 0.009, "45": 0.004}, ...]`. `python tools/to_json.py traces.csv` turns a CSV file into one. In a call from Python, pass connected files as `prior_data` and `seismic_data`, or CSV text as `prior_csv` and `seismic_csv`.
 
 ## Files
 

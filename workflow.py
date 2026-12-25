@@ -15,7 +15,9 @@ import asyncio
 import threading
 from typing import Any, AsyncIterator, Iterator
 
-from perd_worker import WorkflowStreamOutput, workflow
+from perd_worker import WorkflowData, WorkflowStreamOutput, workflow
+
+from user_files import table_of
 
 TARGETS = ("layered", "layered12", "smoothed", "well")
 PRIORS = ("held_out", "reference")
@@ -182,13 +184,21 @@ async def invert(
     ensemble_size: int = 500,
     seed: int = 42,
     wavelet_hz: float = 45.0,
+    prior_data: WorkflowData = None,
+    seismic_data: WorkflowData = None,
 ) -> str:
     """Estimate Vp, Vs and density from angle traces and a prior model, and return the profiles as CSV text.
 
     ``prior_csv`` holds the columns time (s), vp (km/s), vs (km/s) and rho (g/cm³) on a regular grid. ``seismic_csv`` holds a time column and one column per incidence angle, headed by the angle in degrees, on the midpoints of that grid, so it has one row fewer. Empty texts stand for the bundled SeReMpy example. The wavelet is a Ricker wavelet of 64 samples at ``wavelet_hz``. ``prior_cv`` sets the prior standard deviation as a fraction of the mean of each property. ``method`` is ``iES-LM`` or ``ES-MDA``.
 
     The answer has the columns time and the mean, P10 and P90 of each property.
+
+    ``prior_data`` is a file with the same columns from PERD's file manager and takes the place of ``prior_csv``.
+
+    ``seismic_data`` is a file with the same columns from PERD's file manager and takes the place of ``seismic_csv``.
     """
+    seismic_csv = await asyncio.to_thread(table_of, seismic_csv, seismic_data)
+    prior_csv = await asyncio.to_thread(table_of, prior_csv, prior_data)
     import ensemble_inversion as ei
 
     prior_csv = prior_csv.strip() or ei.example_prior_csv()

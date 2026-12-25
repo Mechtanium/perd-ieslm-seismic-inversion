@@ -1,6 +1,6 @@
 """The page of the seismic inversion workflow, with the scenario on the left and the results on the right.
 
-The Comparison tab runs ``compare`` and shows the scores of iES-LM and ES-MDA beside the prior mean and the Buland and Omre benchmark. The Seeds tab runs ``battery``. The Your data tab runs ``invert`` on uploaded traces.
+The Comparison tab runs ``compare`` and shows the scores of iES-LM and ES-MDA beside the prior mean and the Buland and Omre benchmark. The Seeds tab runs ``battery``. The Your data tab runs ``invert`` on traces of the user's.
 """
 
 import perdlit as pl
@@ -147,24 +147,22 @@ with seeds_tab:
 
 with data_tab:
     pl.markdown(
-        "Upload a prior model and the angle traces as CSV files. The prior table has the columns time, vp, vs and rho on a regular time grid. "
-        "The seismic table has a time column and one column per angle, headed by the angle in degrees, with one row fewer than the prior table. "
-        "Without uploads, the run uses the SeReMpy example, a smooth trend of the well log and the three noise-free SeReMpy traces."
+        "Choose a prior model and the angle traces, two lists of records. The prior has the fields time, vp, vs and rho on a regular time grid. "
+        "The traces have a time and one field per angle, named by the angle in degrees, with one record fewer than the prior. "
+        "Without files, the run uses the SeReMpy example, a smooth trend of the well log and the three noise-free SeReMpy traces."
     )
-    prior_file = pl.file_uploader("Prior model", type=["csv"], key="prior_file")
-    seismic_file = pl.file_uploader("Angle traces", type=["csv"], key="seismic_file")
+    prior_data = pl.get_data("Prior model", type="json", key="prior_data", help="Tools/to_json.py in the workflow's repository makes one from a CSV file.")
+    seismic_data = pl.get_data("Angle traces", type="json", key="seismic_data")
     a, b, c = pl.columns(3)
     method = a.selectbox("Method", ["iES-LM", "ES-MDA"], key="method")
     prior_cv = b.number_input("Prior spread (fraction of the mean)", 0.001, 0.5, 0.05, 0.01, key="prior_cv")
     data_noise = c.number_input("Noise variance of the traces", 0.000001, 0.1, 0.0001, 0.00001, key="data_noise")
-    prior_text = prior_file.read().decode("utf-8", errors="replace") if prior_file is not None else ""
-    seismic_text = seismic_file.read().decode("utf-8", errors="replace") if seismic_file is not None else ""
     inverted = pl.button(
         "Invert",
         callable=invert,
         kwargs={
-            "prior_csv": prior_text,
-            "seismic_csv": seismic_text,
+            **({} if prior_data is None else {"prior_data": prior_data}),
+            **({} if seismic_data is None else {"seismic_data": seismic_data}),
             "noise_variance": data_noise,
             "prior_cv": prior_cv,
             "method": method,
